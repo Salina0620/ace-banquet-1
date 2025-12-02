@@ -23,12 +23,14 @@
                 <div class="container">
                     <!-- Logo -->
                     <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
-                        <img src="images/ace-logo.png" alt="Ace Bouquet Logo" class="img-fluid m-0 p-0" style="max-height: 70px;">
+                        <img src="images/ace-logo.png" alt="Ace Bouquet Logo" class="img-fluid m-0 p-0"
+                            style="max-height: 70px;">
                     </a>
 
                     <!-- Toggler for mobile -->
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
-                        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
 
@@ -37,20 +39,25 @@
                         <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3 fw-normal"
                             style="font-size: 20px; font-family: 'Open Sans', sans-serif;">
                             <li class="nav-item">
-                                <a class="nav-link {{ Request::is('/') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
+                                <a class="nav-link {{ Request::is('/') ? 'active' : '' }}"
+                                    href="{{ route('home') }}">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ Request::is('about-us') ? 'active' : '' }}" href="{{ route('about') }}">About Us</a>
+                                <a class="nav-link {{ Request::is('about-us') ? 'active' : '' }}"
+                                    href="{{ route('about') }}">About Us</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ Request::is('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">Gallery</a>
+                                <a class="nav-link {{ Request::is('gallery') ? 'active' : '' }}"
+                                    href="{{ route('gallery') }}">Gallery</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ Request::is('contact-us') ? 'active' : '' }}" href="{{ route('contact') }}">Contact Us</a>
+                                <a class="nav-link {{ Request::is('contact-us') ? 'active' : '' }}"
+                                    href="{{ route('contact') }}">Contact Us</a>
                             </li>
                         </ul>
                         <div class="d-flex">
-                            <a href="" class="btn btn-primary text-white rounded-1 px-4 py-2 fs-5 fw-semibold">
+                            <a href="/contact-us"
+                                class="btn btn-primary text-white rounded-1 px-4 py-2 fs-5 fw-semibold">
                                 BOOK YOUR EVENT
                             </a>
                         </div>
@@ -62,46 +69,48 @@
 
 
 
-    @if(isset($abouts['About Us']))
-    <section class="bg-golden mt-5 pt-5 pb-4">
-        <div class="container py-3">
-            <div class="row pt-3">
-                <div class="col-lg-6 text-center">
-                    <img src="{{ asset('storage/' . $abouts['About Us']->image) }}" alt="About Image" class="img-fluid rounded w-100 about-img">
-                </div>
-                <div class="col-lg-6">
-                    <h1 class="fw-bold text-primary pb-3 mt-4" style="font-size: 36px;">
-                        <span style="border-bottom: 2px solid #3A6248;">{{ $abouts['About Us']->title }}</span>
-                    </h1>
-                    <div class="fs-5 fw-normal" style="color: #212121;">
-                        {!! $abouts['About Us']->description !!}
+    @if (isset($abouts['About Us']))
+        <section class="bg-golden mt-5 pt-5 pb-4">
+            <div class="container py-3">
+                <div class="row pt-3">
+                    <div class="col-lg-6 text-center">
+                        <img src="{{ asset('storage/' . $abouts['About Us']->image) }}" alt="About Image"
+                            class="img-fluid rounded w-100 about-img">
                     </div>
+                    <div class="col-lg-6">
+                        <h1 class="fw-bold text-primary pb-3 mt-4" style="font-size: 36px;">
+                            <span style="border-bottom: 2px solid #3A6248;">{{ $abouts['About Us']->title }}</span>
+                        </h1>
+                        <div class="fs-5 fw-normal" style="color: #212121;">
+                            {!! $abouts['About Us']->description !!}
+                        </div>
 
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
     @endif
 
-    @if(isset($abouts['OUR STORY']))
-    <section class="bg-dark py-5">
-        <div class="container py-5">
-            <div class="row">
-                <div class="col-lg-6">
-                    <h1 class="fw-bold text-secondary pb-3 mt-4" style="font-size: 36px;">
-                        <span style="border-bottom: 2px solid #CFBB8B;">{{ $abouts['OUR STORY']->title }}</span>
-                    </h1>
-                    <div class="fs-5 text-white fw-normal">
-                        {!! $abouts['OUR STORY']->description !!}
-                    </div>
+    @if (isset($abouts['OUR STORY']))
+        <section class="bg-dark py-5">
+            <div class="container py-5">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h1 class="fw-bold text-secondary pb-3 mt-4" style="font-size: 36px;">
+                            <span style="border-bottom: 2px solid #CFBB8B;">{{ $abouts['OUR STORY']->title }}</span>
+                        </h1>
+                        <div class="fs-5 text-white fw-normal">
+                            {!! $abouts['OUR STORY']->description !!}
+                        </div>
 
-                </div>
-                <div class="col-lg-6 text-center">
-                    <img src="{{ asset('storage/' . $abouts['OUR STORY']->image) }}" alt="Story Image" class="img-fluid rounded w-100 about-img">
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <img src="{{ asset('storage/' . $abouts['OUR STORY']->image) }}" alt="Story Image"
+                            class="img-fluid rounded w-100 about-img">
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
     @endif
 
 
@@ -126,7 +135,8 @@
 
                         <div class=" pt-5">
                             <h4 class="fw-bold text-primary mb-2">EXCELLENCE</h4>
-                            <p>We strive for excellence in every detail, from the food we serve to the way we set up our spaces. No
+                            <p>We strive for excellence in every detail, from the food we serve to the way we set up our
+                                spaces. No
                                 detail is too small when it comes to creating the perfect event.</p>
                         </div>
                     </div>
@@ -139,7 +149,8 @@
 
                         <div class=" pt-5">
                             <h4 class="fw-bold text-primary mb-2">SUSTAINABILITY</h4>
-                            <p>We're committed to reducing our environmental impact through sustainable practices, from sourcing local
+                            <p>We're committed to reducing our environmental impact through sustainable practices, from
+                                sourcing local
                                 ingredients to minimizing waste at all our events.</p>
                         </div>
                     </div>
@@ -152,7 +163,8 @@
 
                         <div class=" pt-5">
                             <h4 class="fw-bold text-primary mb-2">INNOVATION</h4>
-                            <p>We constantly evolve our offerings, incorporating the latest trends and technologies to provide
+                            <p>We constantly evolve our offerings, incorporating the latest trends and technologies to
+                                provide
                                 innovative solutions for modern events.</p>
                         </div>
                     </div>
@@ -165,7 +177,8 @@
 
                         <div class=" pt-5">
                             <h4 class="fw-bold text-primary mb-2">ADVANCED TECHNOLOGY</h4>
-                            <p>Our venue is equipped with modern sound systems, high-speed internet, and large display screens to support any event setup.</p>
+                            <p>Our venue is equipped with modern sound systems, high-speed internet, and large display
+                                screens to support any event setup.</p>
 
                         </div>
                     </div>
@@ -180,33 +193,48 @@
                 <div class="col-lg-12">
                     <div class="row ">
                         <div class="col-lg-4 py-3 text-start text-lg-center ">
-                            <img src="Images/ace-logo.png" style="height: 60px; width: 80px;" class="img-fluid mb-4 me-5" alt="">
+                            <img src="Images/ace-logo.png" style="height: 60px; width: 80px;"
+                                class="img-fluid mb-4 me-5" alt="">
                             <p class="text-start ms-lg-5" style="color: #EBE3C7;">
-                                We create extraordinary events and <br> unforgettable experiences in our luxury <br> venue, designed for
+                                We create extraordinary events and <br> unforgettable experiences in our luxury <br>
+                                venue, designed for
                                 timeless elegance. </p>
                             <div class="mt-4 me-5 d-flex justify-content-start justify-content-lg-center gap-3"
                                 style="color:#EBE3C7;">
-                                <span class="border rounded-circle d-flex justify-content-center align-items-center "
-                                    style="height: 36px; width: 36px; border: 1px solid #EBE3C7; cursor: pointer;">
-                                    <i class="bi bi-facebook fs-5"></i>
-                                </span>
+                                <a href="https://www.facebook.com/p/Ace-Banquet-61575735782283/"
+                                    style="color:#EBE3C7;">
+                                    <span
+                                        class="border rounded-circle d-flex justify-content-center align-items-center"
+                                        style="height:36px; width:36px; border:1px solid #EBE3C7; color:#EBE3C7; cursor:pointer;">
+                                        <i class="bi bi-facebook fs-5"></i>
+                                    </span>
+                                </a>
+
                                 <span class="border rounded-circle d-flex justify-content-center align-items-center"
-                                    style="height: 36px; width: 36px; border: 1px solid #EBE3C7; cursor: pointer;">
+                                    style="height: 36px; width: 36px; border: 1px solid #EBE3C7;  cursor: pointer;">
                                     <i class="bi bi-twitter fs-5"></i>
                                 </span>
-                                <span class="border rounded-circle d-flex justify-content-center align-items-center"
-                                    style="height: 36px; width: 36px; border: 1px solid #EBE3C7; cursor: pointer;">
-                                    <i class="bi bi-instagram fs-5"></i>
-                                </span>
+                                <a href="https://www.instagram.com/acebanquet/" style="color:#EBE3C7;">
+                                    <span
+                                        class="border rounded-circle d-flex justify-content-center align-items-center"
+                                        style="height:36px; width:36px; border:1px solid #EBE3C7; color:#EBE3C7; cursor:pointer;">
+                                        <i class="bi bi-instagram fs-5"></i>
+                                    </span>
+                                </a>
+
                             </div>
                         </div>
 
                         <div class="col-lg-2 py-3">
                             <h5 class="pb-3">Quick Link</h5>
-                            <p><a href="{{ route('home') }}" class="text-decoration-none p-0 " style="color: #EBE3C7!important;">Home</a></p>
-                            <p><a href="{{ route('about') }}" class="text-decoration-none p-0" style="color: #EBE3C7!important;">About Us</a></p>
-                            <p><a href="{{ route('gallery') }}" class="text-decoration-none p-0" style="color: #EBE3C7!important;">Gallery</a></p>
-                            <p><a href="{{ route('contact') }}" class="text-decoration-none p-0" style="color: #EBE3C7!important;">Contact Us</a></p>
+                            <p><a href="{{ route('home') }}" class="text-decoration-none p-0 "
+                                    style="color: #EBE3C7!important;">Home</a></p>
+                            <p><a href="{{ route('about') }}" class="text-decoration-none p-0"
+                                    style="color: #EBE3C7!important;">About Us</a></p>
+                            <p><a href="{{ route('gallery') }}" class="text-decoration-none p-0"
+                                    style="color: #EBE3C7!important;">Gallery</a></p>
+                            <p><a href="{{ route('contact') }}" class="text-decoration-none p-0"
+                                    style="color: #EBE3C7!important;">Contact Us</a></p>
                         </div>
                         <div class="col-lg-3 py-3">
                             <h5 class="pb-3 ">Our Services</h5>
@@ -220,8 +248,7 @@
 
                             <p class="d-inline-flex align-items-start mb-3">
                                 <i class="fa fa-map-marker-alt me-2 mt-1" style="width: 20px;"></i>
-                                <a href="https://www.google.com/maps/dir//Lotse+Mall,+Kathmandu+44600"
-                                    target="_blank"
+                                <a href="https://www.google.com/maps/dir//Lotse+Mall,+Kathmandu+44600" target="_blank"
                                     style="text-decoration: none; color: inherit;">
                                     Lotse Mall, New Bus Park Kathmandu, Nepal
                                 </a>

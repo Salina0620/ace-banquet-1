@@ -23,12 +23,14 @@
                 <div class="container">
                     <!-- Logo -->
                     <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
-                        <img src="images/ace-logo.png" alt="Ace Bouquet Logo" class="img-fluid m-0 p-0" style="max-height: 70px;">
+                        <img src="images/ace-logo.png" alt="Ace Bouquet Logo" class="img-fluid m-0 p-0"
+                            style="max-height: 70px;">
                     </a>
 
                     <!-- Toggler for mobile -->
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
-                        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false"
+                        aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
 
@@ -37,20 +39,25 @@
                         <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3 fw-normal"
                             style="font-size: 20px; font-family: 'Open Sans', sans-serif;">
                             <li class="nav-item">
-                                <a class="nav-link {{ Request::is('/') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
+                                <a class="nav-link {{ Request::is('/') ? 'active' : '' }}"
+                                    href="{{ route('home') }}">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ Request::is('about-us') ? 'active' : '' }}" href="{{ route('about') }}">About Us</a>
+                                <a class="nav-link {{ Request::is('about-us') ? 'active' : '' }}"
+                                    href="{{ route('about') }}">About Us</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ Request::is('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">Gallery</a>
+                                <a class="nav-link {{ Request::is('gallery') ? 'active' : '' }}"
+                                    href="{{ route('gallery') }}">Gallery</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link {{ Request::is('contact-us') ? 'active' : '' }}" href="{{ route('contact') }}">Contact Us</a>
+                                <a class="nav-link {{ Request::is('contact-us') ? 'active' : '' }}"
+                                    href="{{ route('contact') }}">Contact Us</a>
                             </li>
                         </ul>
                         <div class="d-flex">
-                            <a href="" class="btn btn-primary text-white rounded-1 px-4 py-2 fs-5 fw-semibold">
+                            <a href="/contact-us"
+                                class="btn btn-primary text-white rounded-1 px-4 py-2 fs-5 fw-semibold">
                                 BOOK YOUR EVENT
                             </a>
                         </div>
@@ -77,21 +84,21 @@
                         <h5 class="fw-bold fs-3 text-primary mb-3">Send Us a Message</h5>
 
                         {{-- Success message --}}
-                        @if(session('success'))
-                        <div class="alert alert-success">
-                            {{ session('success') }}
-                        </div>
+                        @if (session('success'))
+                            <div class="alert alert-success">
+                                {{ session('success') }}
+                            </div>
                         @endif
 
                         {{-- Validation errors --}}
                         @if ($errors->any())
-                        <div class="alert alert-danger">
-                            <ul class="mb-0">
-                                @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
                         @endif
 
                         <form method="POST" action="{{ route('contact.store') }}">
@@ -99,26 +106,33 @@
                             <div class="row mb-3 row-cols-1 row-cols-lg-2">
                                 <div class="col">
                                     <p class="mb-2">Full Name</p>
-                                    <input type="text" name="name" class="form-control" placeholder="Full Name" value="{{ old('name') }}" required>
+                                    <input type="text" name="name" class="form-control" placeholder="Full Name"
+                                        value="{{ old('name') }}" required>
                                 </div>
                                 <div class="col">
                                     <p class="mb-2">Email Address</p>
-                                    <input type="email" name="email" class="form-control" placeholder="youremail@.com" value="{{ old('email') }}" required>
+                                    <input type="email" name="email" class="form-control"
+                                        placeholder="youremail@.com" value="{{ old('email') }}" required>
                                 </div>
                             </div>
                             <div class="row mb-3 row-cols-1 row-cols-lg-2">
                                 <div class="col">
                                     <p class="mb-2">Phone Number</p>
-                                    <input type="tel" name="phone" class="form-control" placeholder="" value="{{ old('phone') }}" required>
+                                    <input type="tel" name="phone" class="form-control" placeholder=""
+                                        value="{{ old('phone') }}" required>
                                 </div>
                                 <div class="col">
                                     <p class="mb-2">Event Type</p>
                                     <select class="form-select" name="event_type" required>
                                         <option selected disabled>Select Event Type</option>
-                                        <option value="Wedding" {{ old('event_type') == 'Wedding' ? 'selected' : '' }}>Wedding</option>
-                                        <option value="Corporate" {{ old('event_type') == 'Corporate' ? 'selected' : '' }}>Corporate</option>
-                                        <option value="Birthday" {{ old('event_type') == 'Birthday' ? 'selected' : '' }}>Birthday</option>
-                                        <option value="Other" {{ old('event_type') == 'Other' ? 'selected' : '' }}>Other</option>
+                                        <option value="Wedding" {{ old('event_type') == 'Wedding' ? 'selected' : '' }}>
+                                            Wedding</option>
+                                        <option value="Corporate"
+                                            {{ old('event_type') == 'Corporate' ? 'selected' : '' }}>Corporate</option>
+                                        <option value="Birthday"
+                                            {{ old('event_type') == 'Birthday' ? 'selected' : '' }}>Birthday</option>
+                                        <option value="Other" {{ old('event_type') == 'Other' ? 'selected' : '' }}>
+                                            Other</option>
                                     </select>
                                 </div>
                             </div>
@@ -127,7 +141,8 @@
                                 <textarea name="message" class="form-control" rows="4" placeholder="Tell me about your requirement" required>{{ old('message') }}</textarea>
                             </div>
                             <div class="d-flex justify-content-end">
-                                <button type="submit" class="btn btn-primary rounded-1 px-4 py-2">Send Inquiry</button>
+                                <button type="submit" class="btn btn-primary rounded-1 px-4 py-2">Send
+                                    Inquiry</button>
                             </div>
                         </form>
                     </div>
@@ -136,25 +151,28 @@
                 </div>
 
                 <!-- Contact Info -->
-                  <div class="col-lg-6">
-                    <div class="contact-box bg-white rounded-1 p-4" id="contact-form" style="height: 467px; overflow-y: auto;">
+                <div class="col-lg-6">
+                    <div class="contact-box bg-white rounded-1 p-4" id="contact-form"
+                        style="height: 467px; overflow-y: auto;">
                         <h5 class="fw-bold fs-3 text-primary mb-3">Contact Information</h5>
 
                         <div class="py-2">
-                            <h5 class="text-primary fw-bold mb-2"><i class="bi bi-geo-alt-fill me-3"></i> Address:</h5>
+                            <h5 class="text-primary fw-bold mb-2"><i class="bi bi-geo-alt-fill me-3"></i> Address:
+                            </h5>
                             <p class="ms-4 ps-3" style="font-size: 18px; margin-top: 0;">
                                 {{ $aceinfo->address }}
                             </p>
                         </div>
 
                         <div class="py-2">
-                            <h5 class="text-primary fw-bold mb-2"><i class="bi bi-telephone-fill me-3"></i> Phone Number:</h5>
+                            <h5 class="text-primary fw-bold mb-2"><i class="bi bi-telephone-fill me-3"></i> Phone
+                                Number:</h5>
                             <p class="ms-4 ps-3" style="font-size: 18px; margin-top: 0;">
                                 @php
-                                $phones = array_filter([$aceinfo->phone_1, $aceinfo->phone_2, $aceinfo->phone_3]);
+                                    $phones = array_filter([$aceinfo->phone_1, $aceinfo->phone_2, $aceinfo->phone_3]);
                                 @endphp
                                 @foreach ($phones as $phone)
-                                {{ $phone }}<br>
+                                    {{ $phone }}<br>
                                 @endforeach
                             </p>
                         </div>
@@ -177,33 +195,47 @@
                 <div class="col-lg-12">
                     <div class="row ">
                         <div class="col-lg-4 py-3 text-start text-lg-center ">
-                            <img src="Images/ace-logo.png" style="height: 60px; width: 80px;" class="img-fluid mb-4 me-5" alt="">
+                            <img src="Images/ace-logo.png" style="height: 60px; width: 80px;"
+                                class="img-fluid mb-4 me-5" alt="">
                             <p class="text-start ms-lg-5" style="color: #EBE3C7;">
-                                We create extraordinary events and <br> unforgettable experiences in our luxury <br> venue, designed for
+                                We create extraordinary events and <br> unforgettable experiences in our luxury <br>
+                                venue, designed for
                                 timeless elegance. </p>
                             <div class="mt-4 me-5 d-flex justify-content-start justify-content-lg-center gap-3"
                                 style="color:#EBE3C7;">
-                                <span class="border rounded-circle d-flex justify-content-center align-items-center "
-                                    style="height: 36px; width: 36px; border: 1px solid #EBE3C7; cursor: pointer;">
-                                    <i class="bi bi-facebook fs-5"></i>
-                                </span>
+                                <a href="https://www.facebook.com/p/Ace-Banquet-61575735782283/"
+                                    style="color:#EBE3C7;">
+                                    <span
+                                        class="border rounded-circle d-flex justify-content-center align-items-center"
+                                        style="height:36px; width:36px; border:1px solid #EBE3C7; color:#EBE3C7; cursor:pointer;">
+                                        <i class="bi bi-facebook fs-5"></i>
+                                    </span>
+                                </a>
+
                                 <span class="border rounded-circle d-flex justify-content-center align-items-center"
-                                    style="height: 36px; width: 36px; border: 1px solid #EBE3C7; cursor: pointer;">
+                                    style="height: 36px; width: 36px; border: 1px solid #EBE3C7;  cursor: pointer;">
                                     <i class="bi bi-twitter fs-5"></i>
                                 </span>
-                                <span class="border rounded-circle d-flex justify-content-center align-items-center"
-                                    style="height: 36px; width: 36px; border: 1px solid #EBE3C7; cursor: pointer;">
-                                    <i class="bi bi-instagram fs-5"></i>
-                                </span>
+                                <a href="https://www.instagram.com/acebanquet/" style="color:#EBE3C7;">
+                                    <span
+                                        class="border rounded-circle d-flex justify-content-center align-items-center"
+                                        style="height:36px; width:36px; border:1px solid #EBE3C7; color:#EBE3C7; cursor:pointer;">
+                                        <i class="bi bi-instagram fs-5"></i>
+                                    </span>
+                                </a>
                             </div>
                         </div>
 
                         <div class="col-lg-2 py-3">
                             <h5 class="pb-3">Quick Link</h5>
-                            <p><a href="{{ route('home') }}" class="text-decoration-none p-0 " style="color: #EBE3C7!important;">Home</a></p>
-                            <p><a href="{{ route('about') }}" class="text-decoration-none p-0" style="color: #EBE3C7!important;">About Us</a></p>
-                            <p><a href="{{ route('gallery') }}" class="text-decoration-none p-0" style="color: #EBE3C7!important;">Gallery</a></p>
-                            <p><a href="{{ route('contact') }}" class="text-decoration-none p-0" style="color: #EBE3C7!important;">Contact Us</a></p>
+                            <p><a href="{{ route('home') }}" class="text-decoration-none p-0 "
+                                    style="color: #EBE3C7!important;">Home</a></p>
+                            <p><a href="{{ route('about') }}" class="text-decoration-none p-0"
+                                    style="color: #EBE3C7!important;">About Us</a></p>
+                            <p><a href="{{ route('gallery') }}" class="text-decoration-none p-0"
+                                    style="color: #EBE3C7!important;">Gallery</a></p>
+                            <p><a href="{{ route('contact') }}" class="text-decoration-none p-0"
+                                    style="color: #EBE3C7!important;">Contact Us</a></p>
                         </div>
                         <div class="col-lg-3 py-3">
                             <h5 class="pb-3 ">Our Services</h5>
@@ -217,8 +249,7 @@
 
                             <p class="d-inline-flex align-items-start mb-3">
                                 <i class="fa fa-map-marker-alt me-2 mt-1" style="width: 20px;"></i>
-                                <a href="https://www.google.com/maps/dir//Lotse+Mall,+Kathmandu+44600"
-                                    target="_blank"
+                                <a href="https://www.google.com/maps/dir//Lotse+Mall,+Kathmandu+44600" target="_blank"
                                     style="text-decoration: none; color: inherit;">
                                     Lotse Mall, New Bus Park Kathmandu, Nepal
                                 </a>
